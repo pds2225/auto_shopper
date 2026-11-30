@@ -70,11 +70,21 @@ python scripts\review_risk.py
 python scripts\build_final.py
 ```
 
-브라우저만 / API만:
+검색 방식 고르기 (`.env` 의 `SEARCH_MODE`, 기본 `browser`):
 ```powershell
-python scripts\naver_poc.py "무선청소기" --mode browser
-python scripts\naver_poc.py "무선청소기" --mode api
+# .env 에 SEARCH_MODE=browser | api | mock 중 하나를 적는다 (없으면 browser)
+python scripts
+aver_poc.py "무선청소기"                # .env 설정대로 (기본: 화면이 보이는 크롬)
+python scripts
+aver_poc.py "무선청소기" --pages 3      # 최대 3페이지, 페이지 사이 3초 이상 쉼
+python scripts
+aver_poc.py "무선청소기" --mode mock    # 인터넷 없이 샘플로 확인
+python scripts
+aver_poc.py "무선청소기" --mode api     # 네이버 검색 API (키 필요)
 ```
+- 브라우저 방식은 창을 항상 보이게 띄우고, 로그인 상태는 `data/naver_session.json` 에 저장해 다음에 다시 씁니다.
+- 차단·보안확인 화면이 나오면 우회하지 않고 멈춘 뒤 "사람 확인 필요"로 표시합니다(종료코드 2).
+- 검색만 합니다. 결제·구매 버튼은 누르지 않습니다.
 
 ## 당근 시세
 ```powershell

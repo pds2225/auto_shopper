@@ -6,7 +6,7 @@ Python 3.12 CLI project plus a phone/desktop web app under `web/` (Naver / 당�
 
 ### Environment
 - Dependencies are installed into a `.venv` virtualenv at the repo root. Always invoke tools via that venv, e.g. `.venv/bin/python`, `.venv/bin/pytest`. `.venv/` is gitignored.
-- Playwright Chromium may be present at `~/.cache/ms-playwright`. `naver_common.launch_browser()` forces headful; `naver_poc.py --mode browser` accepts `--headless` only on that PoC script.
+- Playwright Chromium may be present at `~/.cache/ms-playwright`. `naver_common.launch_browser()` forces headful (no headless path). Search mode comes from `.env` `SEARCH_MODE=browser|api|mock` (default browser).
 
 ### Test / lint
 - Tests: `.venv/bin/python -m pytest -q` — pure unit tests driven by fixtures in `tests/fixtures/`. No network or browser needed.

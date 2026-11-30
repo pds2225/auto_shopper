@@ -150,6 +150,9 @@ def run_offline(top=3):
 def run_live(query, top=3, skip_browser=False):
     """실검색. 브라우저는 선택. 실패해도 참고가로 05까지 완주."""
     poc = _run_script("naver_poc.py", [query], check=False)
+    if poc.returncode == 2:
+        print("[사람 확인 필요] 검색 중 차단/보안확인 화면 — 우회하지 않고 멈춥니다.")
+        return 2
     if poc.returncode != 0:
         print("[오류] naver_poc.py 실패")
         return poc.returncode or 1
