@@ -178,7 +178,7 @@ def _process_one(page, cand, rank):
             page_title = ""
         if detect_block(detail_text, page_title):
             offer["needs_human"] = True
-            offer["reason"] = "봇차단/보안확인 화면 -> 사람 개입 필요"
+            offer["reason"] = "봇차단/보안확인 화면 -> 사람 확인 필요"
             raw_product["needs_human"] = True
             raw_product["raw_detail_text"] = detail_text[:1500]
             return offer, True, raw_product
@@ -224,7 +224,7 @@ def _process_one(page, cand, rank):
                         checkout_text = _safe_inner_text(page)
                         if detect_block(checkout_text, ""):
                             offer["needs_human"] = True
-                            offer["reason"] = "주문서 봇차단 -> 사람 개입 필요"
+                            offer["reason"] = "주문서 봇차단 -> 사람 확인 필요"
                             raw_product["needs_human"] = True
                             return offer, True, raw_product
                         cb = extract_checkout_breakdown(checkout_text)
@@ -349,7 +349,7 @@ def main():
         bp_str = f"{bp:,}원" if isinstance(bp, int) else "미확인"
         print(f"[최저 실결제가 우선] {best.get('mall')}  {bp_str}")
     if blocked:
-        print("[중단] 봇차단/보안확인 감지 -> 진행분까지만 저장. 사람 개입 필요.")
+        print("[중단] 봇차단/보안확인 감지 -> 진행분까지만 저장. 사람 확인 필요.")
     print(f"[저장됨] {paths[0]}")
     print("=" * 50)
 
