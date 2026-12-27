@@ -30,7 +30,7 @@ jobs:
           for f in CLAUDE.md AGENTS.md; do
             [ -f "$f" ] || continue
             now=$(wc -c < "$f")
-            old=$(git show "${PR_BASE}:$f" 2>/dev/null | wc -c)
+            old=$({ git show "${PR_BASE}:$f" 2>/dev/null || true; } | wc -c)  # 새 파일이면 0
             echo "$f: ${old}B -> ${now}B"
             if [ "$now" -gt 20480 ] && [ "$now" -gt "$old" ]; then
               echo "::error file=$f::지침이 20KB를 넘게 커졌습니다(${now}B). 가끔 필요한 내용은 docs/로 옮기세요."
