@@ -19,6 +19,26 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: 지침 파일 크기 확인(20KB 이하)
+        if: github.event_name == 'pull_request'
+        shell: bash
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          # CLAUDE.md·AGENTS.md는 세션마다 통째로 읽히므로 20KB를 넘게 키우는 PR을 막는다(2026-12-27).
+          fail=0
+          for f in CLAUDE.md AGENTS.md; do
+            [ -f "$f" ] || continue
+            now=$(wc -c < "$f")
+            old=$(git show "${PR_BASE}:$f" 2>/dev/null | wc -c)
+            echo "$f: ${old}B -> ${now}B"
+            if [ "$now" -gt 20480 ] && [ "$now" -gt "$old" ]; then
+              echo "::error file=$f::지침이 20KB를 넘게 커졌습니다(${now}B). 가끔 필요한 내용은 docs/로 옮기세요."
+              fail=1
+            fi
+          done
+          exit "$fail"
+
       - name: Classify paths
         shell: bash
         env:
